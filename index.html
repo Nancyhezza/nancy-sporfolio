@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
+<title>Nancy Hezza portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Nancy Mohamed Hezza, a communications and electronics engineering graduate who builds IoT systems and websites. Shows her smart parking and street lighting graduation project, web design projects (K-Glow store, Sarab burger restaurant), an IoT training certificate and contact details. Clean engineer-meets-web-designer look with light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column of bands. Hero pairs name and portrait; projects alternate image/text; certificate sits beside training notes. */
+:root{
+  --bg:#F4F7F8; --surface:#FFFFFF; --fg:#0E1B2C; --muted:#52627A; --line:#D6DEE5;
+  --accent:#0A7C6C; --accent-ink:#FFFFFF; --gold:#A57A1F; --soft:#E4F0EE;
+  --display:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#09121C; --surface:#101C2B; --fg:#E7EEF5; --muted:#9BABC0; --line:#22344A;
+  --accent:#3FCDB8; --accent-ink:#06211D; --gold:#D8B35A; --soft:#10312F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09121C; --surface:#101C2B; --fg:#E7EEF5; --muted:#9BABC0; --line:#22344A;
+  --accent:#3FCDB8; --accent-ink:#06211D; --gold:#D8B35A; --soft:#10312F; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+.label{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* top bar */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font:600 1.05rem var(--display);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{font-size:.9rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.theme{font:500 .75rem var(--mono);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer}
+@media(max-width:640px){nav a{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding-block:72px 64px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.02em;margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.portrait{position:relative}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line)}
+.readout{position:absolute;left:-18px;bottom:22px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:400 .75rem/1.6 var(--mono);color:var(--muted);box-shadow:0 8px 24px rgba(5,15,30,.12)}
+.readout b{color:var(--accent);font-weight:500}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:36px;padding-block:44px}.portrait{max-width:380px}.readout{left:12px}}
+
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:40em}
+.head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.01em}
+.head p{margin:0;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin:0 0 16px;color:var(--muted)}
+.about p:first-child{color:var(--fg);font-size:1.1rem}
+.facts{display:grid;gap:0;align-content:start;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-block:28px}
+.proj + .proj{border-top:1px dashed var(--line)}
+.proj.flip .shot{order:2}
+.shot{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.shot img{display:block;width:100%;height:auto}
+.shot.ph{aspect-ratio:16/10;display:grid;place-items:center;padding:24px;text-align:center;background:var(--soft)}
+.ph .mark{font:600 2rem var(--display);color:var(--accent)}
+.ph small{display:block;font:400 .75rem var(--mono);color:var(--muted);margin-top:6px}
+.proj h3{font-size:1.7rem;margin:10px 0 12px}
+.proj p{margin:0 0 16px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font:400 .75rem var(--mono);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted)}
+.proj ul.pts{margin:0 0 18px;padding-left:1.1em;color:var(--muted)}
+.proj ul.pts li{margin-bottom:4px}
+@media(max-width:820px){.proj{grid-template-columns:1fr;gap:20px}.proj.flip .shot{order:0}}
+
+/* iot hardware card */
+.iot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.iot .box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:28px}
+.chain{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;font:400 .8rem var(--mono);color:var(--muted);margin:0 0 20px}
+.chain span{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.chain i{font-style:normal;color:var(--accent)}
+@media(max-width:820px){.iot{grid-template-columns:1fr}}
+
+/* training */
+.train{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.items{display:grid;gap:0}
+.item{padding:18px 0;border-bottom:1px solid var(--line)}
+.item:first-child{padding-top:0}
+.item h3{font-size:1.15rem;margin:6px 0 6px}
+.item p{margin:0;color:var(--muted);font-size:.95rem}
+.cert{margin:0;min-width:0}
+.cert img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.cert figcaption{font:400 .75rem var(--mono);color:var(--muted);margin-top:10px}
+@media(max-width:820px){.train{grid-template-columns:1fr;gap:28px}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:22px;min-width:0}
+.skill h3{font-size:1.05rem;margin-bottom:12px}
+@media(max-width:820px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mail code{font:500 1rem var(--mono);padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow-wrap:anywhere;user-select:all}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font:400 .78rem var(--mono)}
+/* motion */
+.btn,.theme,.tags li,.skill,.facts,.shot,.shot img,.cert img,.portrait img,.mail code,.item,.chain span{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease,color .25s ease}
+nav a{position:relative;padding-block:4px}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:hover::after{transform:scaleX(1)}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 22px rgba(10,124,108,.22)}
+.btn.primary:hover{box-shadow:0 10px 24px rgba(10,124,108,.4)}
+.btn:active{transform:translateY(0)}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.logo{transition:letter-spacing .25s ease}.logo:hover{letter-spacing:.04em}
+.portrait img:hover{transform:scale(1.02) rotate(-.6deg)}
+.shot{overflow:hidden}.shot:hover{border-color:var(--accent);box-shadow:0 14px 34px rgba(5,15,30,.18)}
+.shot:hover img{transform:scale(1.045)}
+.cert img:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 36px rgba(5,15,30,.2)}
+.skill:hover,.facts:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 30px rgba(5,15,30,.14)}
+.tags li:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.item:hover{padding-left:10px;border-bottom-color:var(--accent)}
+.mail code:hover{border-color:var(--accent)}
+.proj h3{transition:color .25s ease}.proj:hover h3{color:var(--accent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,124,108,.55)}100%{box-shadow:0 0 0 9px rgba(10,124,108,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.hero .label{animation:rise .6s ease backwards}
+.hero h1{animation:rise .7s .1s ease backwards}
+.hero .lead{animation:rise .7s .22s ease backwards}
+.hero .cta{animation:rise .7s .34s ease backwards}
+.portrait img{animation:pop .9s .15s ease backwards}
+.readout{animation:rise .7s .7s ease backwards}
+@keyframes flow{0%,100%{border-color:var(--line);color:var(--fg);transform:none}12%{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}24%{border-color:var(--line);color:var(--fg);transform:none}}
+.iot .chain:first-child span{animation:flow 4s ease-in-out infinite}
+.iot .chain:first-child span:nth-of-type(2){animation-delay:.8s}
+.iot .chain:first-child span:nth-of-type(3){animation-delay:1.6s}
+.iot .chain:first-child span:nth-of-type(4){animation-delay:2.4s}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.readout{animation:rise .7s .7s ease backwards,float 4s 1.4s ease-in-out infinite}
+.hero h1 em{background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Nancy<span>.</span>Hezza</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#training">Training</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme">theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="label">Communications &amp; electronics engineer</span>
+      <h1>I connect <em>hardware</em> to the web.</h1>
+      <p class="lead">I'm Nancy Mohamed Hezza. I studied communications and electronics engineering, built a smart parking and street lighting system for my graduation project, and trained as a web designer at NTI.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="nancy.jpg" alt="Portrait of Nancy Hezza" width="640" height="800">
+      <div class="readout">
+        <div><b>role</b> &nbsp;iot + web design</div>
+        <div><b>degree</b> comms &amp; electronics</div>
+        <div><b>status</b> <span class="dot"></span>open to opportunities</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="head"><span class="label">About</span><h2>Engineering background, designer's eye</h2></div>
+    <div class="about">
+      <div>
+        <p>I graduated from the Faculty of Engineering, Communications and Electronics department. My training covers two sides of the same idea: devices that sense and report, and web pages that people actually use.</p>
+        <p>I completed an Internet of Things training program at Tuqnya for Enterprise Digital Solutions and a web design course at NTI, where I build responsive sites with HTML, CSS and JavaScript.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Name</dt><dd>Nancy Mohamed Hezza</dd></div>
+        <div><dt>Degree</dt><dd>Engineering, Communications &amp; Electronics</dd></div>
+        <div><dt>Training</dt><dd>IoT (Tuqnya) · Web Designer (NTI)</dd></div>
+        <div><dt>Email</dt><dd>nancyhezza297@gmail.com</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="head"><span class="label">Projects</span><h2>Things I've built</h2><p>One engineering project and two web designs.</p></div>
+
+    <article class="proj">
+      <div class="iot" style="display:block;min-width:0">
+        <div class="box">
+          <p class="chain"><span>sensor</span><i>→</i><span>controller</span><i>→</i><span>network</span><i>→</i><span>dashboard</span></p>
+          <div class="chain" style="margin:0"><span>parking slots</span><span>street lights</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="label">Graduation project · Engineering</span>
+        <h3>Smart Parking &amp; Smart Street Lighting System</h3>
+        <p>An IoT system that handles two city problems together: finding free parking spaces and lighting streets only when needed. It brings my electronics and communications coursework into one working design.</p>
+        <ul class="tags"><li>IoT</li><li>Embedded electronics</li><li>Sensors</li><li>Communications</li></ul>
+      </div>
+    </article>
+
+    <article class="proj flip">
+      <div class="shot"><img src="k-glow-home.jpg" alt="K-GLOW store home page with a hero image and product carousel" width="1200" height="750"></div>
+      <div>
+        <span class="label">Web design · Final project</span>
+        <h3>K-GLOW, Korean beauty store</h3>
+        <p>A multi-page online catalog for Korean skin and hair care brands, written in HTML, CSS and JavaScript.</p>
+        <ul class="pts">
+          <li>Search by product name or by ingredient such as Centella</li>
+          <li>Filters for brand, skin type and hair type</li>
+          <li>Cart, wishlist, USD / EGP currency switch and dark mode</li>
+          <li>Login and sign-up page, about and contact pages</li>
+        </ul>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap 5</li><li>Font Awesome</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="shot"><img src="sarab-home.jpg" alt="Sarab fast food restaurant home page with a large headline, offer cards and customer statistics" width="1200" height="750"></div>
+      <div>
+        <span class="label">Web design · NTI CSS task</span>
+        <h3>Sarab, burger restaurant website</h3>
+        <p>A long fast food restaurant page built as an NTI CSS task: top info bar, hero with offer cards and customer stats, menu categories, chefs, reservation and reviews sections, with icons and a script font for the brand.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>Font Awesome</li><li>Google Fonts</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="training">
+    <div class="head"><span class="label">Training &amp; certificates</span><h2>Learning on both sides</h2></div>
+    <div class="train">
+      <div class="items">
+        <div class="item"><span class="label">Tuqnya for Enterprise Digital Solutions</span><h3>Internet of Things (IoT) Training Program</h3><p>Awarded a Certificate of Achievement for dedication and commitment to mastering the essential concepts and skills of IoT technology.</p></div>
+        <div class="item"><span class="label">NTI</span><h3>Web Designer track</h3><p>Hands-on training in building and styling websites with HTML and CSS, including the Sarab restaurant task shown above.</p></div>
+        <div class="item"><span class="label">University</span><h3>Engineering, Communications &amp; Electronics</h3><p>Graduation project: Smart Parking &amp; Smart Street Lighting System.</p></div>
+      </div>
+      <figure class="cert">
+        <img src="iot-certificate.jpg" alt="Certificate of Achievement in the Internet of Things training program, presented to Nancy Hezza by Tuqnya" width="1100" height="790">
+        <figcaption>Certificate of Achievement · IoT Training Program · Tuqnya</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="head"><span class="label">Skills</span><h2>What I work with</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Web</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Responsive layout</li><li>Git</li></ul></div>
+      <div class="skill"><h3>IoT &amp; electronics</h3><ul class="tags"><li>IoT systems</li><li>Sensors</li><li>Embedded devices</li><li>Circuit design</li></ul></div>
+      <div class="skill"><h3>Communications</h3><ul class="tags"><li>Networking basics</li><li>Wireless communication</li><li>Signals</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="head" style="margin:0"><span class="label">Contact</span><h2>Let's work together</h2><p>Open to junior roles in web design, front-end and IoT.</p></div>
+      <div class="mail"><code id="email">nancyhezza297@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Nancy Mohamed Hezza</div></footer>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  try{var els=document.querySelectorAll('.head,.proj,.item,.cert,.skill,.about>*,.contact>*');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+    r.classList.add('js');
+    setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},6000);
+  }}catch(e){}
+  try{var s=localStorage.getItem('nh_theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nh_theme',n)}catch(e){}
+  });
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var t=document.getElementById('email').textContent;
+    function done(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy email'},1800)}
+    try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(e){sel()}
+    function sel(){var g=getSelection(),n=document.createRange();n.selectNodeContents(document.getElementById('email'));g.removeAllRanges();g.addRange(n)}
+  });
+})();
+</script>
+
+</body>
+</html>
